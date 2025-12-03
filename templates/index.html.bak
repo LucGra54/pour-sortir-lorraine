@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Pour Sortir – Carte des événements</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <!-- Styles spécifiques pour les événements passés -->
+  <style>
+    .event-card.past-event {
+      opacity: 0.55;
+    }
+
+    .past-badge {
+      font-size: 11px;
+      color: #b00;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Pour Sortir – Lorraine</div>
+  <div class="user">Mon profil</div>
+</header>
+
+<section class="filters">
+  <div class="filters-row">
+    <!-- Catégorie principale -->
+    <select id="filter-type">
+      <option value="">Quoi (toutes catégories)</option>
+    </select>
+
+    <!-- Sous-catégorie -->
+    <select id="filter-subtype">
+      <option value="">Toutes sous-catégories</option>
+    </select>
+
+    <input id="filter-city" type="text" placeholder="Où ? (ville)" />
+
+    <select id="filter-radius">
+      <option value="">Rayon : tout</option>
+      <option value="5">5 km</option>
+      <option value="10">10 km</option>
+      <option value="20">20 km</option>
+      <option value="50">50 km</option>
+    </select>
+
+    <input id="filter-date-from" type="date" />
+    <input id="filter-date-to" type="date" />
+
+    <button id="btn-geoloc">📍 Autour de moi</button>
+    <button id="filter-reset">Réinitialiser</button>
+  </div>
+
+  <div id="filters-summary" class="filters-summary">
+    Filtres actifs : aucun
+  </div>
+</section>
+
+<main class="layout">
+  <div id="map"></div>
+
+  <aside class="sidebar">
+    <h2 id="sidebar-title">Événements</h2>
+
+    <!-- Barre de tri dans la colonne de droite -->
+    <div class="list-toolbar">
+      <span class="list-toolbar-label">Trier par :</span>
+      <button class="sort-btn sort-active" data-sort="date">Date</button>
+      <button class="sort-btn" data-sort="distance">Distance</button>
+      <button class="sort-btn" data-sort="popularity">Popularité</button>
+    </div>
+
+    <div id="events-list"></div>
+  </aside>
+
+  <!-- Panneau fiche événement -->
+  <section id="event-panel" class="event-panel hidden">
+    <button id="event-panel-close" class="panel-close">✕</button>
+    <div id="event-panel-content"></div>
+  </section>
+</main>
+
+<footer class="bottom-nav">
+  <button class="nav-item nav-active" data-view="browse">🔎 Recherche</button>
+  <button class="nav-item" data-view="favorites">⭐ Favoris</button>
+  <button class="nav-item" data-view="profile">👤 Profil</button>
+</footer>
+
+<!-- Leaflet JS -->
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""
+></script>
+
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
